@@ -47,8 +47,8 @@ struct network networks[MAX_NETWORKS];
 int net_pipes_in[MAX_NETWORKS];
 int nr_of_networks;
 int nr_of_modems;
-int *queued_msgs;
-int use_contact;
+extern int *queued_msgs;
+extern int use_contact;
 struct tm_binds tmb;
 
 
@@ -876,14 +876,15 @@ void modem_process(struct modem *mdm)
 		}/*for*/
 
 		/* let's see if we have incoming sms */
-		if ( !cpms_unsupported )
+		if ( !cpms_unsupported ) {
 			if ((used_mem = check_memory(mdm,USED_MEM))==-1) {
 				LM_ERR("CPMS command failed! cannot get used mem -> using 10\n");
 				used_mem = 10;
 			}
+        }
 
 		/* if any, let's get them */
-		if (used_mem)
+		if (used_mem) {
 			LM_DBG("%d new SMS on modem\n",used_mem);
 			for(i=1,k=1;k<=used_mem && i<=max_mem;i++) {
 				if (getsms(&sms,mdm,i)!=-1) {
@@ -900,6 +901,7 @@ void modem_process(struct modem *mdm)
 						check_sms_report(&sms);
 				}
 			}
+        }
 
 		/* if reports are used, checks for expired records in report queue */
 		if (sms_report_type!=NO_REPORT)

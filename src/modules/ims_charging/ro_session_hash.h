@@ -39,7 +39,7 @@ struct diameter_avp_value {
 
 //used to pass data into dialog callbacks
 
-struct impu_data {
+typedef struct impu_data {
     str identity;
     str contact;
 } impu_data_t;
